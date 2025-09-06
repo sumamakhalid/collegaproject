@@ -395,7 +395,7 @@ const CollageScreen = () => {
           <TouchableOpacity>
             <Ionicons name={"arrow-redo-outline"} size={24} color={"#000"} />
           </TouchableOpacity>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={handleDownload}>
             <Ionicons name={"download-outline"} size={24} color={"#000"} />
           </TouchableOpacity>
         </View>
