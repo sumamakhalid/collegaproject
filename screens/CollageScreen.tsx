@@ -334,6 +334,49 @@ const CollageScreen = () => {
     }
   };
 
+    const handleDownload = async () =>{
+if(images.some((image) => image = null)){
+Alert.alert("Incomplete Collage", "Please add images to all containers before download");
+return
+};
+const permissionResult = await MediaLibrary.requestPermissionsAsync();
+if(!permissionResult.granted){
+  Alert.alert("Permission Denied", "Permission to access media library is required to save the collage")
+  return;
+};
+try{
+  setIsDownloading(true);
+  await new Promise((resolve) => setTimeout(resolve,100));
+  if(!layoutRef.current){
+    throw new Error ("Layout reference is not set")
+  }
+  const uri = await captureRef(layoutRef,{
+    format:"png",
+    quality:1
+  });
+
+  await MediaLibrary.saveToLibraryAsync(uri);
+  Alert.alert("Success","Collage has been saved to your gallery");
+}catch(error){
+  console.log("Error",error)
+}finally{
+  setIsDownloading(false)
+}
+
+  }
+
+  const applyImage = () => {
+    if (previewImage && selectedContanierIndex !== null) {
+      const newImages = [...images];
+      newImages[selectedContanierIndex] = previewImage;
+      setImages(newImages);
+      setModalVisible(false);
+      setPreviewImage(null);
+      setSelectedRatio(null);
+      setCropPosition({ top: 0, left: 0, right: 0, bottom: 0 });
+    }
+  };
+
   const renderAspectRatioItem = ({
     item,
   }: {
